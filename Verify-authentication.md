@@ -53,7 +53,7 @@ curl -X POST \
 }
 ```
 
-## Description
+## Response Field Definitions
 * `ipintel` : "**Object** Ip intel payload"
 * * `geo` : "**Object** geo section"
 * - * `velocity` : "**Object** velocity section"
