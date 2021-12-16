@@ -141,7 +141,7 @@ We recommend blocking or flagging a phone number or transaction as high risk usi
 |active|Is this phone number a live usable phone number that is currently active?|boolean, null|
 |formatted|The phone number formatted in the international dialing code. N/A if not formattable.|string|
 |local_format|The phone number formatted in the country's local routing rules with area code. N/A if not formattable.|string|
-|fraud_score|The IPQS risk score which estimates how likely a phone number is to be fraudulent. Scores 85+ are high risk.|integer, 0 - 100|
+|fraud_score|The risk score which estimates how likely a phone number is to be fraudulent. Scores 85+ are high risk.|integer, 0 - 100|
 |recent_abuse|Has this phone number been associated with recent or ongoing fraud?|boolean, null|
 |VOIP|Is this phone number a Voice Over Internet Protocol (VOIP) or digital phone number?|boolean, null|
 |prepaid|Is this phone number associated with a prepaid service plan?|boolean, null|
