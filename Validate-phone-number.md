@@ -134,3 +134,31 @@ Recent Abuse = **"high"** - indicates frequent abusive behavior over the past 24
 The Phone Validation API returns many data points so your business logic can make the best decisions for your audience. Analyzing the validity of the phone number and overall **Fraud Score** is usually the best way to determine the overall risk of the user. Risky phone numbers and those with recent abusive behavior are directly indicated in the API results. Fraud Scores **>= 75** are suspicious and are likely to be involved in suspicious or dangerous activities, but not necessarily a fraudulent user. Fraud Scores **>=85** are high risk users that are likely to engage in malicious behavior. Scores in this threshold indicate recent or excessive abuse and fit the profile of a typical risky user.
 
 We recommend blocking or flagging a phone number or transaction as high risk using a combination of the **"fraud_score"**, **"recent_abuse"**, **"VOIP"**, **"prepaid"**, **"active"**, and **"risky"** variables. As every user has their own unique audience, you may find better results only blocking **"invalid"** & **"recent_abuse"** phone numbers or Fraud Scores that are greater than 80-90+.
+
+|Field|Description|Possible Values|
+|--- |--- |--- |
+|valid|Is the phone number properly formatted and considered valid based on assigned phone numbers available to carriers in that country?|boolean|
+|active|Is this phone number a live usable phone number that is currently active?|boolean, null|
+|formatted|The phone number formatted in the international dialing code. N/A if not formattable.|string|
+|local_format|The phone number formatted in the country's local routing rules with area code. N/A if not formattable.|string|
+|fraud_score|The IPQS risk score which estimates how likely a phone number is to be fraudulent. Scores 85+ are high risk.|integer, 0 - 100|
+|recent_abuse|Has this phone number been associated with recent or ongoing fraud?|boolean, null|
+|VOIP|Is this phone number a Voice Over Internet Protocol (VOIP) or digital phone number?|boolean, null|
+|prepaid|Is this phone number associated with a prepaid service plan?|boolean, null|
+|risky|Is this phone number associated with fraudulent activity, scams, robo calls, fake accounts, or other unfriendly behavior?|boolean, null|
+|name|The owner name of the phone number such as the first or last name or business name assigned to the phone number. Multiple names will be returned in comma separated format. Value is "N/A" if unknown.|string|
+|carrier|The carrier (service provider) this phone number has been assigned to or "N/A" if unknown.|string|
+|line_type|The type of line this phone number is associated with (Toll Free, Mobile, Landline, Satellite, VOIP, Premium Rate, Pager, etc...) or "N/A" if unknown.|string|
+|country|The two character country code for this phone number.|string|
+|region|Region (state) of the phone number if available or "N/A" if unknown.|string|
+|city|City of the phone number if available or "N/A" if unknown.|string|
+|zip_code|Zip or Postal code of the phone number if available or "N/A" if unknown.|string|
+|timezone|Timezone of the phone number if available or "N/A" if unknown.|string|
+|dialing_code|The 1 to 4 digit dialing code for this phone number or null if unknown.|integer|
+|do_not_call|Indicates if the phone number is listed on any Do Not Call (DNC) lists. Only supported in US and CA. This data may not be 100% up to date with the latest DNC blacklists.|boolean|
+|leaked|Has this phone number recently been exposed in an online database breach or act of compromise.|boolean|
+|active_status|Additional details on the status of the subscriber connection when enhanced active line checks are enabled. Contact your account manager to enable this feature. These values can be "Active Line", "Disconnected Line", "Phone Turned Off", "Inconclusive Status", or "N/A" if unknown.|string|
+|message|A generic status message, either success or some form of an error notice.|string|
+|success|Was the request successful?|boolean|
+|request_id|A unique identifier for this request that can be used to lookup the request details or send a postback conversion notice.|string|
+|errors|Array of errors which occurred while attempting to process this request.|array of strings|
