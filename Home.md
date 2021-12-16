@@ -1,1 +1,1 @@
-Welcome to the Docs wiki!
+Welcome to Cymatic.io 
