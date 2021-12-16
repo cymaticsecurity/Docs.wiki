@@ -171,7 +171,7 @@ We recommend blocking or flagging a URL as malicious using a combination of the 
 					</tr>
 					<tr>
 						<td>risk_score</td>
-						<td>The IPQS risk score which estimates the confidence level for malicious URL detection. Risk Scores 85+ are high risk, while Risk Scores = 100 are confirmed as accurate.</td>
+						<td>The risk score which estimates the confidence level for malicious URL detection. Risk Scores 85+ are high risk, while Risk Scores = 100 are confirmed as accurate.</td>
 						<td>integer, 0 - 100</td>
 					</tr>
 					<tr>
