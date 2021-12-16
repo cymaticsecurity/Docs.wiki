@@ -12,7 +12,7 @@ Every login attempt is unique, that is why our client side script fingerprints t
 curl -X POST \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer ${access_token}" \
-    -d "token=${attempt_token}" \
+    -d '{"token":"aaa.bbb.ccc"}' \
     "https://api.cymatic.io/verify"
 ```
 
