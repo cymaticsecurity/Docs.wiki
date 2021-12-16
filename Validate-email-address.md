@@ -151,3 +151,217 @@ For stricter deliverability also scrub records with "spam_trap_score" as "medium
 
 - For User Quality Analysis - **"valid"** is `true`, **"disposable"** is `false`, AND **"fraud_score"** is less than `100`
 Fraud Scores can also be a good indicator for user quality, where scores 80+ are suspicious and 90+ are risky. To prevent against account takeover and credential stuffing, emails with "leaked" as true indicate user data recently compromised on the dark web. The "First Seen" date is also useful in determining the email's age or creation date.
+
+
+<table>
+				<thead>
+					<tr>
+						<th>Field</th>
+						<th>Description</th>
+						<th>Possible Values</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>valid</td>
+						<td>Does this email address appear valid?</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>disposable</td>
+						<td>Is this email suspected of belonging to a temporary or disposable mail service? Usually associated with fraudsters and scammers.</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>timed_out</td>
+						<td>Did the connection to the mail service provider timeout during the verification? If so, we recommend increasing the <b>"timeout"</b> variable above the default 7 second value. Lookups that timeout with a <b>"valid"</b> result as <u>false</u> are most likely <u>false</u> and should be not be trusted.</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>deliverability</td>
+						<td>How likely is this email to be delivered to the user and land in their mailbox. Values can be "high", "medium", or "low".</td>
+						<td>string</td>
+					</tr>
+					<tr>
+						<td>catch_all</td>
+						<td>Is this email likely to be a "catch all" where the mail server verifies all emails tested against it as valid? It is difficult to determine if the address is truly valid in these scenarios, since the email's server will not confirm the account's status.</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>leaked</td>
+						<td>Was this email address associated with a recent database leak from a third party? Leaked accounts pose a risk as they may have become compromised during a database breach.</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>suspect</td>
+						<td>This value indicates if the mail server is currently replying with a temporary error and unable to verify the email address. This status will also be <u>true</u> for "catch all" email addresses as defined below. If this value is <u>true</u>, then we suspect the <b>"valid"</b> result may be tainted and there is not a guarantee that the email address is truly valid.</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>smtp_score</td>
+						<td>Validity score of email server's SMTP setup. Range: "-1" - "3". Scores above "-1" can be associated with a valid email.
+							<ul>
+								<li><b>-1</b> = invalid email address</li>
+								<li><b>0</b> = mail server exists, but is rejecting all mail</li>
+								<li><b>1</b> = mail server exists, but is showing a temporary error</li>
+								<li><b>2</b> = mail server exists, but accepts all email</li>
+								<li><b>3</b> = mail server exists and has verified the email address</li>
+							</ul>
+						</td>
+						<td>integer</td>
+					</tr>
+					<tr>
+						<td>overall_score</td>
+						<td>Overall email validity score. Range: "0" - "4". Scores above "1" can be associated with a valid email.
+							<ul>
+								<li><b>0</b> = invalid email address</li>
+								<li><b>1</b> = dns valid, unreachable mail server</li>
+								<li><b>2</b> = dns valid, temporary mail rejection error</li>
+								<li><b>3</b> = dns valid, accepts all mail</li>
+								<li><b>4</b> = dns valid, verified email exists</li>
+							</ul>
+						</td>
+						<td>integer</td>
+					</tr>
+					<tr>
+						<td>first_name</td>
+						<td>Suspected first name based on email. Returns "CORPORATE" if the email is suspected of being a generic company email. Returns "UNKNOWN" if the first name was not determinable.</td>
+						<td>string</td>
+					</tr>
+					<tr>
+						<td>common</td>
+						<td>Is this email from a common email provider? ("gmail.com", "yahoo.com", "hotmail.com", etc.)</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>generic</td>
+						<td>Is this email suspected as being a catch all or shared email for a domain? ("admin@", "webmaster@", "newsletter@", "sales@", "contact@", etc.)</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>dns_valid</td>
+						<td>Does the email's hostname have valid DNS entries? Partial indication of a valid email.</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>honeypot</td>
+						<td>Is this email believed to be a "honeypot" or "SPAM trap"? <b>Bulk mail</b> sent to these emails increases your risk of being blacklisted by large ISPs &amp; ending up in the spam folder.</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>spam_trap_score</td>
+						<td>Confidence level of the email address being an active SPAM trap. Values can be "high", "medium", "low", or "none". We recommend scrubbing emails with "high" or "medium" statuses. Avoid "low" emails whenever possible for any promotional mailings.</td>
+						<td>string</td>
+					</tr>
+					<tr>
+						<td>recent_abuse</td>
+						<td>This value will indicate if there has been any recently verified abuse across our network for this email address. Abuse could be a confirmed chargeback, fake signup, compromised device, fake app install, or similar malicious behavior within the past few days.</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>fraud_score</td>
+						<td>The overall Fraud Score of the user based on the email's reputation and recent behavior across the IPQS threat network. Fraud Scores <b>&gt;= 75</b> are suspicious, but not necessarily fraudulent.</td>
+						<td>float</td>
+					</tr>
+					<tr>
+						<td>frequent_complainer</td>
+						<td>Indicates if this email frequently unsubscribes from marketing lists or reports email as SPAM.</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>suggested_domain</td>
+						<td>Default value is "N/A". Indicates if this email's domain should in fact be corrected to a popular mail service. This field is useful for catching user typos. For example, an email address with "gmai.com", would display a suggested domain of "gmail.com". This feature supports all major mail service providers.</td>
+						<td>string</td>
+					</tr>
+					<tr>
+						<td>first_seen</td>
+						<td>
+							<table>
+								<thead>
+									<tr>
+										<th>Field</th>
+										<th>Description</th>
+										<th>Possible Values</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>human</td>
+										<td>A human description of the email address age, using an estimation of the email creation date when IPQS first discovered this email address. (Ex: 3 months ago)</td>
+										<td>string or null</td>
+									</tr>
+									<tr>
+										<td>timestamp</td>
+										<td>The unix time since epoch when this email was first analyzed by IPQS. (Ex: 1568061634)</td>
+										<td>integer</td>
+									</tr>
+									<tr>
+										<td>iso</td>
+										<td>The time this email was first analyzed by IPQS in ISO8601 format (Ex: 2019-09-09T16:40:34-04:00)</td>
+										<td>string</td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+						<td>object</td>
+					</tr>
+					<tr>
+						<td>domain_age</td>
+						<td>
+							<table>
+								<thead>
+									<tr>
+										<th>Field</th>
+										<th>Description</th>
+										<th>Possible Values</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>human</td>
+										<td>A human description of when this domain was registered. (Ex: 3 months ago)</td>
+										<td>string or null</td>
+									</tr>
+									<tr>
+										<td>timestamp</td>
+										<td>The unix time since epoch when this domain was first registered. (Ex: 1568061634)</td>
+										<td>integer</td>
+									</tr>
+									<tr>
+										<td>iso</td>
+										<td>The time this domain was registered in ISO8601 format (Ex: 2019-09-09T16:40:34-04:00)</td>
+										<td>string</td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+						<td>object</td>
+					</tr>
+					<tr>
+						<td>sanitized_email</td>
+						<td>Sanitized email address with all aliases and masking removed, such as multiple periods for Gmail.com.</td>
+						<td>string</td>
+					</tr>
+					<tr>
+						<td>request_id</td>
+						<td>A unique identifier for this request that can be used to lookup the request details or send a postback conversion notice.</td>
+						<td>string</td>
+					</tr>
+					<tr>
+						<td>success</td>
+						<td>Was the request successful?</td>
+						<td>boolean</td>
+					</tr>
+					<tr>
+						<td>message</td>
+						<td>A generic status message, either success or some form of an error notice.</td>
+						<td>string</td>
+					</tr>
+					<tr>
+						<td>errors</td>
+						<td>Array of errors which occurred while attempting to process this request.</td>
+						<td>array of strings</td>
+					</tr>
+				</tbody>
+			</table>
+
