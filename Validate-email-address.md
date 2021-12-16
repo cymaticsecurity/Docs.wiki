@@ -260,7 +260,7 @@ Fraud Scores can also be a good indicator for user quality, where scores 80+ are
 					</tr>
 					<tr>
 						<td>fraud_score</td>
-						<td>The overall Fraud Score of the user based on the email's reputation and recent behavior across the IPQS threat network. Fraud Scores <b>&gt;= 75</b> are suspicious, but not necessarily fraudulent.</td>
+						<td>The overall Fraud Score of the user based on the email's reputation and recent behavior across the threat network. Fraud Scores <b>&gt;= 75</b> are suspicious, but not necessarily fraudulent.</td>
 						<td>float</td>
 					</tr>
 					<tr>
@@ -287,17 +287,17 @@ Fraud Scores can also be a good indicator for user quality, where scores 80+ are
 								<tbody>
 									<tr>
 										<td>human</td>
-										<td>A human description of the email address age, using an estimation of the email creation date when IPQS first discovered this email address. (Ex: 3 months ago)</td>
+										<td>A human description of the email address age, using an estimation of the email creation date when Cymatic first discovered this email address. (Ex: 3 months ago)</td>
 										<td>string or null</td>
 									</tr>
 									<tr>
 										<td>timestamp</td>
-										<td>The unix time since epoch when this email was first analyzed by IPQS. (Ex: 1568061634)</td>
+										<td>The unix time since epoch when this email was first analyzed by Cymatic. (Ex: 1568061634)</td>
 										<td>integer</td>
 									</tr>
 									<tr>
 										<td>iso</td>
-										<td>The time this email was first analyzed by IPQS in ISO8601 format (Ex: 2019-09-09T16:40:34-04:00)</td>
+										<td>The time this email was first analyzed by Cymatic in ISO8601 format (Ex: 2019-09-09T16:40:34-04:00)</td>
 										<td>string</td>
 									</tr>
 								</tbody>
