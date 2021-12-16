@@ -1,7 +1,7 @@
 # Generate Access Token
 
 ## Generate a client
-Login into the Cymatic portal. Under settings, look for **API** section and generate a client. You will be provided with a clientId and secret. **DO NOT** share these credentials and please store them somewhere secure. 
+Sign into the [Cymatic portal](https://app.cymatic.io). Under settings, look for **API** section and generate a client. You will be provided with a clientId and secret. **DO NOT** share these credentials and please store them somewhere secure. 
 
 
 | Client |
