@@ -2,4 +2,5 @@
 
 # Web security simplified
 
+* [Client side script](https://github.com/cymaticsecurity/Docs/wiki/Client-side-script)
 * [APIS](https://github.com/cymaticsecurity/Docs/wiki/APIS)
