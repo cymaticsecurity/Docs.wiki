@@ -1,1 +1,1 @@
-Welcome to Cymatic.io [Documentation](https://github.com/cymaticsecurity/Docs/wiki/Documentation)
+Welcome to Cymatic's API Documentation [Documentation](https://github.com/cymaticsecurity/Docs/wiki/Documentation)
