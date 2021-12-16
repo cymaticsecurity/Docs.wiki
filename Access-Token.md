@@ -1,7 +1,7 @@
 # Generate Access Token
 
 ## Generate a client
-Login into cymatic portal, under settings look for **API** section and generate a client. You will be provided with a clientId and secret. **DO NOT** share these credentials and store them somewhere secure. 
+Login into the Cymatic portal. Under settings, look for **API** section and generate a client. You will be provided with a clientId and secret. **DO NOT** share these credentials and please store them somewhere secure. 
 
 
 | Client |
@@ -12,7 +12,7 @@ Login into cymatic portal, under settings look for **API** section and generate 
 
 ## Generate Basic token
 
-Once you have a pair of key and secret , we need to encode them to **base64** with a **:** between them. 
+Once you have a key and secret pair, we need to encode them to **base64** with a **:** between them. 
 
 ```bash
 echo -n '${key}:${secret}' | base64
