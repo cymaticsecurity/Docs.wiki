@@ -7,6 +7,27 @@
 <script src="https://sdk.cymatic.i0/<company_id>/<site_id>/sdk"></script>
 ```
 
+## Configuration
+
+### Options
+* `rtp` : Object representing real time settings
+* * `timeout` : timeout to dispatch init `callback` default 3500 milliseconds.
+* * `buffer` : in case service is not reachable this is the limit of events script will hold in memory before giving up default 1500 events.
+
+```javascript
+CymaticXid.config([Config Object]);
+```
+**Example**
+
+```javascript
+let config = {
+  rtp : { timeout : 2000 } // Give up after 2 seconds.
+};
+
+CymaticXid.config(config);
+```
+
+
 ## Initialization
 
 ### V1
