@@ -44,7 +44,7 @@ CymaticXid.init([LoginForm Object], [callback Function]);
 ```
 
 **Example**
-Gicen a login form , make sure to set the correct DOM attributes 
+Given a login form , make sure to set the correct DOM attributes 
  - Id on form
  - cy-user
  - type=password
