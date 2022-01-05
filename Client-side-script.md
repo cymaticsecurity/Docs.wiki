@@ -30,40 +30,6 @@ CymaticXid.config(config);
 
 ## Initialization
 
-### V1
-
-### Options 
-* `LoginForm` : Object Representing Login Form
-* * `label` : Login Form key label
-* - * `ID` : Form ID
-* `Callback` : callback function
-  
-
-```javascript
-CymaticXid.init([LoginForm Object], [callback Function]);
-```
-
-**Example**
-Given a login form , make sure to set the correct DOM attributes 
- - Id on form
- - cy-user
- - type=password
- - cy-submit
- 
-```html
- <form id="My-Login-ID">
-   <input cy-user />
-   <input type="password"/>
-   <button cy-submit type="submit">Login</button>
- </form>
-```
-
-```javascript
-CymaticXid.init({ login : 'My-Login-ID'}, function(error, sdk){
- // code here
-});
-```
-
 ### V2
 
 ### Options 
@@ -99,6 +65,40 @@ CymaticXid.v2.init({
         submit   : '#login button[type=submit]'
     }
 }, function(error, sdk){
+ // code here
+});
+```
+
+### V1
+
+### Options 
+* `LoginForm` : Object Representing Login Form
+* * `label` : Login Form key label
+* - * `ID` : Form ID
+* `Callback` : callback function
+  
+
+```javascript
+CymaticXid.init([LoginForm Object], [callback Function]);
+```
+
+**Example**
+Given a login form , make sure to set the correct DOM attributes 
+ - Id on form
+ - cy-user
+ - type=password
+ - cy-submit
+ 
+```html
+ <form id="My-Login-ID">
+   <input cy-user />
+   <input type="password"/>
+   <button cy-submit type="submit">Login</button>
+ </form>
+```
+
+```javascript
+CymaticXid.init({ login : 'My-Login-ID'}, function(error, sdk){
  // code here
 });
 ```
