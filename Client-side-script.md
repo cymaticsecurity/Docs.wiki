@@ -30,6 +30,37 @@ CymaticXid.config(config);
 
 ## Initialization
 
+The script supports [shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM) selection with `/`, the **#shadow-root** needs to be `open`. 
+
+Given `HTML` as
+```html
+<div class="content-holder">
+ #shadow-root (open)
+    <div class="form-holder">
+      #shadow-root (open)
+        <form id="login>
+          <div class="username-holder">
+            #shadow-root (open)
+              <input type="email"></input>
+          </div>
+          
+          <div class="password-holder">
+            #shadow-root (open)
+              <input type="password"></input>
+          </div>
+        </form>
+    </div>
+</div>
+```
+
+Selectors would look like
+```javascript
+let formSelector = ".content-holder/.form-holder/#login";
+let usernameSelector = ".content-holder/.form-holder/.username-holder/input[type=email]";
+let passwordSelector = ".content-holder/.form-holder/.password-holder/input[type=password]";
+```
+
+
 ### V2
 
 ### Options 
