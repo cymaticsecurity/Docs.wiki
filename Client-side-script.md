@@ -119,12 +119,14 @@ Given a login form , make sure to set the correct DOM attributes
  - cy-user
  - type=password
  - cy-submit
+ - cy-token
  
 ```html
  <form id="My-Login-ID">
    <input cy-user />
    <input type="password"/>
    <button cy-submit type="submit">Login</button>
+   <input type="hidden" cy-token></input>
  </form>
 ```
 
