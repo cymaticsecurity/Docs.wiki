@@ -91,7 +91,7 @@ In this case for `lock` variable we will listen for event `signin ready` and ini
 As soon as someone logins to your application, Cymatic will see this attempt and activate additional features in the platform. At this point, you can go back to the Cymatic UI and  see this data.
 
 ### 3.2 Through Liquid
-Auth0 provides a new experience to customize the universal login, you can reead more [here](https://auth0.com/docs/customize/universal-login-pages/universal-login-page-templates) or follow [this example](https://github.com/joshcanhelp/netlify-universal-login).
+Auth0 provides a new experience to customize the universal login, you can read more [here](https://auth0.com/docs/customize/universal-login-pages/universal-login-page-templates) or follow [this example](https://github.com/joshcanhelp/netlify-universal-login).
 
 ### Load Cymatic
 Add this line of your Cymatic javascript snippet in the `<head>` section.
