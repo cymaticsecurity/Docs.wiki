@@ -39,6 +39,8 @@ In this example, <http://localhost:3000> is our application's FQDN and <https://
 3.  Click 'Save Changes'.  You will now be exited out of the site creation wizard and ready to connect Cymatic with your Auth0 environment.
 
 ## Step 3 : Add Cymatic's integration snippet to Auth0's universal forms
+
+### 3.1 Through LockJS
 *If you'd rather watch a video on this, please go [here](https://youtu.be/I4KCWM3HVgs).*  
 
 ### Load Cymatic
@@ -87,6 +89,67 @@ In this case for `lock` variable we will listen for event `signin ready` and ini
 ```
 
 As soon as someone logins to your application, Cymatic will see this attempt and activate additional features in the platform. At this point, you can go back to the Cymatic UI and  see this data.
+
+### 3.2 Through Liquid
+Auth0 provides a new experience to customize the universal login, you can reead more [here](https://auth0.com/docs/customize/universal-login-pages/universal-login-page-templates) or follow [this example](https://github.com/joshcanhelp/netlify-universal-login).
+
+### Load Cymatic
+Add this line of your Cymatic javascript snippet in the `<head>` section.
+
+The Cymatic javascript snippet will look like the following **(DO NOT COPY THIS ONE.  YOUR SNIPPET WILL BE UNIQUE TO YOUR APPLICATION)**.
+	
+```html
+<script src="https://sdk.cymatic.io/company_id/site_id/sdk" ></script>
+```
+
+### Initialize Cymatic
+
+We will initialize as soon as Auth0 shows the sign-in form through the Auth0 liquid template
+- Read more about Cymatic [script](https://github.com/cymaticsecurity/Docs/wiki/Client-side-script#v2)
+- Read more about [selectors](https://www.w3.org/TR/selectors-3/#selectors)
+- Read more about [liquid](https://shopify.github.io/liquid/basics/introduction/) and their [available variables](https://auth0.com/docs/customize/universal-login-pages/universal-login-page-templates#available-variables)
+
+**Here is an example with the script tag embedded within the Auth0 template:**
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src='https://sdk.cymatic.io/company_id/site_id/sdk'></script>
+    {%- auth0:head -%}
+  </head>
+  <body>
+    {%- auth0:widget -%}
+    <script>
+      CymaticXid.v2.init({
+        login : {
+          selector :'form',
+          username :'form input#username',
+          password :'form input#password',
+          submit   :'form button[type=submit]'
+        }
+      });
+    </script>
+  </body>
+</html>
+```
+
+Make sure to set up your [Custom Domain](https://auth0.com/docs/customize/custom-domains), once is `verified` is time to set it up on your app.
+
+**NodeJS regular web app**
+```json
+{
+  "baseURL"       : "https://YOUR_DOMAIN",
+  "issuerBaseURL" : "https://YOUR_CUSTOM_DOMAIN",
+  "clientID"      : "YOUR_CLIENT_ID",
+  "secret"        : "LONG_RANDOM_STRING",
+  "clientSecret"  : "YOUR_CLIENT_SECRET",
+  "authorizationParams" : {
+    "response_type" : "code id_token"
+  }
+}
+```
+
+
 
 ## Step 4 - Optional: Add Cymatic session tracking to your application
 *If you'd rather watch a video on this, please go [here](https://youtu.be/n1jlcxrraYU).*
