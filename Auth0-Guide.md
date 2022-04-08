@@ -149,6 +149,36 @@ Make sure to set up your [Custom Domain](https://auth0.com/docs/customize/custom
 }
 ```
 
+### NOTES
+Turn off customize switches 
+
+```
+ Auth0 > Branding > Universal Login > Login
+  Customize Login Page is `off`
+
+ Auth0 > Branding > Universal Login > Password Reset
+  Customize Password Reset Page is `off`
+
+ Auth0 > Branding > Universal Login > Multi-factor Authentication
+  Customize MFA Page is `off`
+```
+
+Application URIs
+
+```
+Auth0 > Applications > App > Settings
+
+Allowed Callback URLs
+https://YOUR_DOMAIN/callback
+
+Allowed Logout URLs
+https://YOUR_DOMAIN
+
+Allowed Web Origins
+https://YOUR_DOMAIN
+```
+
+When you `try` it out make sure it goes through your `custom domain` **not** through auth0's app domain
 
 
 ## Step 4 - Optional: Add Cymatic session tracking to your application
