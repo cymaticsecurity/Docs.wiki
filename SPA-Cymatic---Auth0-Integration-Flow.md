@@ -51,8 +51,6 @@ By configuring this step, Cymatic will be able to provide deeper level insights 
   - Enter your site’s settings/general/site and in the Edit site section set the Site URL (e.g., https://cymaticandauth0.herokuapp.com).
   - Below the Site URL field, open the Site restrictions dropdown and set the Additional URL as https://dev-b7n9v5fi.us.auth0.com and click on the Save Changes button.
 
-## After installing the cookieParser library and modifying the server.js file, a quick configuration in Cymatic’s App must be done:
-
 
 ### We are almost done, now the Close Session feature must be configured.
 
