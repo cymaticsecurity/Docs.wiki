@@ -16,57 +16,49 @@ By configuring this step, Cymatic will be able to provide deeper level insights 
 
 - Declare cookieParser variable at the top of the server.js file
 
-`var cookieParser = require('cookie-parser');`
+```javascript
+var cookieParser = require('cookie-parser');
+```
 
-`Modify the port value as seen below`
+- Modify the port value as seen below
 
-`const port = process.env.PORT || 3000; `
+
+```javascript
+const port = process.env.PORT || 3000; 
+```
 
 
 ## Copy and paste the next code after the “port” constant declaration (the step before). Please do not erase any other lines of codes within this file.
 
-`app.use(cookieParser());`
-
-`app.use(function (req, res, next) {`
-
-  `if (Object.keys(req.cookies).find((c) => c.match("authenticated"))) {`
-
-    `res.cookie("cymatic", "Cookie installed"); // Add cookie for cymatic on open session`
-
-  `} else {`
-
-    `res.clearCookie("cymatic"); // Remove cookie;`
-
-  `}`
-
-  `return next();`
-
-`});`
+```javascript
+app.use(cookieParser());
+app.use(function (req, res, next) {
+  if (Object.keys(req.cookies).find((c) => c.match("authenticated"))) {
+    res.cookie("cymatic", "Cookie installed"); // Add cookie for cymatic on open session
+ } else {
+    res.clearCookie("cymatic"); // Remove cookie;
+  }
+  return next();
+});
+```
 
 
-## After installing the cookieParser library and modifying the server.js file, a quick configuration in Cymatic’s App must be done:
+## After installing the cookieParser library and modifying the server.js file, lets allow Cymatic to trust your Auth0 account domain:
 
-- First the site’s URL must be setted at Cymatic’s App dashboard (https://sso-auth.cymatic.io/) :
+*If you'd rather watch a video on this, please go [here](https://youtu.be/xtyAjO_IATY).*  
 
-  - Enter your site’s settings/general/site and in the Edit site section set the Site URL (e.g., https://cymaticandauth0.herokuapp.com).
-  - Below the Site URL field, open the Site restrictions dropdown and set the Additional URL as https://dev-b7n9v5fi.us.auth0.com and click on the Save Changes button.
+In this example, <http://localhost:3000> is our application's FQDN and <https://dev-xza5b0nd.us.auth0.com> is Auth0's FQDN (where user's login, register, change passwords, etc.). Let's make sure Cymatic trusts and allows Auth0's domain by adding it as an "Additional Url"
 
-
-### We are almost done, now the Close Session feature must be configured.
-
-- In Site’s setting page, click in Sessions section and set the Close Session URL:
-
- https://devb7n9v5fi.us.auth0.com/v2/logout?returnTo=YOUR_APP_URL&client_id=YOUR_AUTH0_APPLICATION_CLIENT_ID
-
-- On the method field, select “GET”.
+1.  Following on from the first setps, click on 'Settings' found in the left-hand menu bar.
+2.  Under 'General -> Site', expand the 'Site Restrictions' section and add your Auth0 FQDN in the 'Additional URL' field.  You will not need to add a Key/Value pair.  Leave these blank.  
+3.  Click 'Save Changes'.  You will now be exited out of the site creation wizard and ready to connect Cymatic with your Auth0 environment.
 
 
-## Finally, you will need to load and initialize Cymatic’s script on your application.  Please note that this step is in addition to Step 3.3 above as we are now initializing Cymatic within your application, not Auth0’s login flow.  The src URL will be the same, however.
+### Finally, you will need to load and initialize Cymatic’s script on your application.  Please note that this step is in addition to Step 3.3 above as we are now initializing Cymatic within your application, not Auth0’s login flow.  The src URL will be the same, however.
 
-`<head>`
-
-  `<script src="https://sdk.cymatic.io/company_id/site_id/sdk"></script>`
-
-  `<script>CymaticXid.init()</script>`
-
-`</head>`
+```html
+<head>
+  <script src="https://sdk.cymatic.io/company_id/site_id/sdk"></script>
+  <script>CymaticXid.init()</script>
+</head>
+```
