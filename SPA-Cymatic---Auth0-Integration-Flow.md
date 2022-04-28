@@ -11,16 +11,38 @@ By configuring this step, Cymatic will be able to provide deeper level insights 
 ## Inside your App’s local code folder install Cookie Parser library in your cmd terminal by typing:
 `npm install cookie-parser`
 
+## Install the following dependencies (we recommend install the versions showed here):
+```
+"react-dom": "^16.8.6",
+    "react-router-dom": "^5.2.0",
+```
 
 ## Now lets add some code to your App locally, any code editor can be used:
 
-- Declare cookieParser variable at the top of the server.js file
+- First of all you must indicate on the package.json file inside your App’s local foler, the npm and node versions (add them in the first object found on the package.json file):
+
+```
+ "engines": {
+    "npm": "8.1.2",
+    "node": "16.13.2"
+  },
+```
+
+- Now, inside your package.json, modify the “start” script with the following command (do not delete the rest of the scripts):
+
+```  
+"scripts": {
+    "start": "node server"
+  },
+```
+
+- Open the server.js file and declare cookieParser variable.
 
 ```javascript
 var cookieParser = require('cookie-parser');
 ```
 
-- Modify the port value as seen below
+- Inside the server.js file Modify the port value as seen below
 
 
 ```javascript
