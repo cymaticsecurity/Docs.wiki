@@ -49,6 +49,12 @@ var cookieParser = require('cookie-parser');
 const port = process.env.PORT || 3000; 
 ```
 
+- Open now the dockerignore file and delete the next lines:
+
+```
+build/
+npm-debug.log*
+```
 
 ## Copy and paste the next code after the “port” constant declaration (the step before). Please do not erase any other lines of codes within this file.
 
