@@ -288,7 +288,7 @@ export const Signup = () => {
   );
 };
 
-![](https://user-images.githubusercontent.com/103959106/168346870-3b5cf4a2-d17b-4184-93cd-9eb94048bcba.PNG)
+
 
 ![Cred Defense Criterias](https://user-images.githubusercontent.com/103959106/168346870-3b5cf4a2-d17b-4184-93cd-9eb94048bcba.PNG)
 
